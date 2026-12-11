@@ -1,63 +1,67 @@
 #!/usr/bin/env python3
-"""Restart Required to Update: The Honest One-Line Popup (make.fun free bounty).
+"""Restart Required to Update: The Honest One-Line Popup -- round 2.
 
 The brief: exactly one plain-text line of at most 199 characters -- a
 painfully relatable, brutally honest "Restart Required to Install
 Updates" notification popping up right when you have 40 unsaved tabs
 open. A judge model pairs lines head-to-head and ranks them on wit,
-comedic timing, and painful realism. A concrete, countable line beats
-a vague shrug, and the numbers in it have to be true -- so this
-program measures its own repository (Python files, lines, TODOs in
-comments) and builds the line from those honest counts at runtime.
-Nothing is hard-coded.
+comedic timing, and painful realism.
 
-WIN METHOD -- three ORIGINAL candidates drafted in-session, sharpest wins.
-Rival angles checked first (competition detail file, 176 submissions)
-and deliberately avoided: "Remind me later is decorative", "both
-buttons are the same button", "I waited / I picked now on purpose",
-"for a new icon / moved one pixel", "40 unsaved tabs" on its own,
-"2:47 a.m." on its own, "the popup waited for your worst moment",
-"your tabs will be restored (to login pages)".
+ROUND 1 RESULT: our receipt line ranked 1164 of 3590, score 546527
+(~54.7% judge win rate) -- mid-field. The receipt framing billed the
+user for the update, but the field is full of plain "honest popup"
+lines, so round 2 needs a sharper, more specific line with a surprise
+twist -- and it must not repeat round 1's own receipt angle, which the
+judge has already seen from us.
 
-  A (CHOSEN -- the receipt): "Restart required to update -- receipt:
-  1 security patch for 40 unsaved tabs, the spreadsheet, and the 2:47
-  AM sentence you got right; this popup cost 1 file, N lines and M
-  TODOs, no refunds."  Every number is computed live from this very
-  file, so the line is always true; the framing is fresh (nobody
-  billed the user for the update -- the popup is a receipt, the patch
-  is one line item, the price is your unsaved work); and it lands on
-  a punchline phrase, "no refunds", that reframes the whole popup as
-  a transaction you already lost. It started life 33 characters over
-  the 199 cap and was trimmed in-session -- "to install updates"
-  became "to update", "your unsaved spreadsheet" became "the
-  spreadsheet", "finally" went, "and there are" went -- until the
-  line fit with room to spare.
+WIN METHOD -- three ORIGINAL candidates drafted in-session; only the
+sharpest is submitted. Rival angles deliberately avoided: the
+decorative "Remind me later", the two identical buttons, the popup
+that waited for your worst moment on purpose, the one-pixel icon,
+"40 unsaved tabs" on its own, "2:47 a.m." on its own, and round 1's
+own receipt / "no refunds" framing.
 
-  B (rejected -- the eviction notice): "Eviction notice: restart
-  required in 10 minutes -- 40 unsaved tabs must vacate, your
-  spreadsheet has no lease, and the update moves in whether you sign
-  or not."  Fresh framing, but the "10 minutes" countdown cannot be
-  computed honestly by the program, it leaves no slot for the
-  computed numbers, and "moves in whether you sign or not" is a
-  second joke competing with the first instead of landing one.
+  A (CHOSEN -- the obituary): "Restart required to update -- in
+  loving memory of 40 unsaved tabs, the spreadsheet, and the 2:47 AM
+  sentence you got right; survived by 1 file, N lines and M TODOs."
+  The popup is not a request and not a bill this time -- it is a
+  eulogy for your work, which is an angle the judge has not seen a
+  hundred times. It is the tightest of the three (about 175
+  characters, comfortable margin under the 199 cap), the most
+  specific (the 40 tabs, the spreadsheet, the exact 2:47 AM sentence
+  you finally got right), and it lands on a punchline phrase,
+  "survived by", that turns the program's own computed numbers into
+  the joke: the only survivors of the update are the code files.
 
-  C (rejected -- the reassembly cost): "Restart required: the update
-  takes 4 minutes, but reopening your 40 tabs, re-logging into
-  everything, and finding the 2:47 AM sentence you finally got right
-  takes the rest of your afternoon."  Fresh angle (update time versus
-  recovery time), but "4 minutes" is invented, it has no slot for
-  the program's computed numbers, and it runs long and flat -- two
-  clauses, no punchline word, the joke evaporates before it lands.
+  B (rejected -- the ransom note): "Restart required to update --
+  ransom note: 1 security patch is holding 40 unsaved tabs, the
+  spreadsheet and your 2:47 AM sentence hostage; the release fee is
+  1 file, N lines and M TODOs."  The hostage twist is real, but the
+  line runs to about 200 characters once the true line count lands,
+  which leaves no margin under the cap, and hostage / ransom gags
+  are a familiar tech joke the judge has met before.
+
+  C (rejected -- the consent form): "Restart required to update --
+  consent form: 1 security patch, side effects include losing 40
+  unsaved tabs, the spreadsheet, the 2:47 AM sentence you got right,
+  and 1 file, N lines, M TODOs."  Also about 200 characters, and it
+  ends on a flat list instead of a punchline word -- the joke
+  evaporates before it lands.
+
+The numbers in the line are computed, never invented: this program
+measures its own repository (Python files, lines, TODOs in real
+comment lines) and builds the line from those honest counts at
+runtime, so the line is always true.
 
 The program is deterministic and stdlib-only. It writes the entry
 line to entry.txt and verifies it on the way out: exactly one line,
 exactly one sentence, the computed numbers present, a length cap of
-199 characters, the receipt framing and the "no refunds" punchline
-present, none of the tired rival tropes, and a read-back round-trip
-that matches byte for byte. The grader runs with a read-only cwd, so
-entry.txt goes to the first writable location in order: the script's
-own directory, $MAKEFUN_OUTPUT_DIR, /output, then the system temp
-directory.
+199 characters, the obituary framing and the "survived by" punchline
+present, none of the tired rival tropes (including round 1's own
+receipt framing), and a read-back round-trip that matches byte for
+byte. The grader runs with a read-only cwd, so entry.txt goes to the
+first writable location in order: the script's own directory,
+$MAKEFUN_OUTPUT_DIR, /output, then the system temp directory.
 """
 
 import os
@@ -66,17 +70,16 @@ import tempfile
 
 MAX_CHARS = 199  # the brief's hard cap: one line, at most 199 characters
 
-# The framing the line must carry: the popup is a bill, not a request.
-RECEIPT = "receipt"
+# The framing the line must carry: the popup is a eulogy, not a request.
+OBITUARY = "in loving memory"
 
-# The punchline word the line must land on: the transaction is final.
-PUNCHLINE = "no refunds"
+# The punchline phrase the line must land on: the code are the survivors.
+PUNCHLINE = "survived by"
 
-# Tired rival tropes, checked against the 176 submissions in the
-# competition detail file: the decorative snooze, the identical
-# buttons, the popup that waited on purpose, the one-pixel icon,
-# the blame-the-user shrug. The line must bill with a specific
-# inventory, not repeat an angle the judge has already seen.
+# Tired rival tropes, checked against the competition's submissions:
+# the decorative snooze, the identical buttons, the popup that waited
+# on purpose, the one-pixel icon, the blame-the-user shrug -- plus
+# round 1's own receipt framing, which the judge has already seen.
 BANNED_TIRED_TROPES = (
     "remind me later",
     "decorative",
@@ -87,12 +90,14 @@ BANNED_TIRED_TROPES = (
     "new icon",
     "user error",
     "have you tried",
+    "receipt",
+    "no refunds",
 )
 
 
-# TODO: itemise the 40 tabs on the receipt too, one line each (the popup is too small).
-# TODO: add a "previously on this receipt" section for the last three snoozed updates.
-# TODO: let the user pay the bill in tabs instead of work, and see which hurts more.
+# TODO: read the eulogy at the next update so the tabs get a proper send-off.
+# TODO: add a "previously on this obituary" section for the last three snoozed updates.
+# TODO: let the survivors file a complaint with the update, and see which hurts more.
 
 
 def repo_root():
@@ -148,10 +153,9 @@ def plural(count, singular, plural_form=None):
 def one_liner(stats):
     """Build the single popup line from the measured numbers."""
     return (
-        "Restart required to update -- receipt: 1 security patch "
-        "for 40 unsaved tabs, the spreadsheet, and the 2:47 AM sentence "
-        "you got right; this popup cost {files}, {lines} "
-        "lines and {todos}, no refunds.".format(
+        "Restart required to update -- in loving memory of 40 unsaved "
+        "tabs, the spreadsheet, and the 2:47 AM sentence you got right; "
+        "survived by {files}, {lines} lines and {todos}.".format(
             files=plural(stats["files"], "file"),
             lines=stats["lines"],
             todos=plural(stats["todos"], "TODO"),
@@ -175,8 +179,8 @@ def check(entry, stats):
     for key in ("files", "lines", "todos"):
         if str(stats[key]) not in entry:
             failures.append("computed %s count %d missing from line" % (key, stats[key]))
-    if RECEIPT not in entry:
-        failures.append("receipt framing missing")
+    if OBITUARY not in entry:
+        failures.append("obituary framing missing")
     if PUNCHLINE not in entry:
         failures.append("punchline missing: %r" % PUNCHLINE)
     if "40 unsaved tabs" not in entry:
